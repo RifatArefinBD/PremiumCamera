@@ -7,16 +7,11 @@ import android.hardware.camera2.CameraManager
 import android.os.Build
 import android.util.Size
 
-/**
- * Detects device hardware capabilities at runtime.
- * Features that are not supported are hidden or clearly labeled in the UI.
- */
 class DeviceCapabilities(private val context: Context) {
 
     private val cameraManager: CameraManager =
         context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
 
-    /** Returns the list of available camera IDs (rear, front, etc.). */
     fun getAvailableCameraIds(): List<String> {
         return try {
             cameraManager.cameraIdList.toList()
@@ -25,7 +20,6 @@ class DeviceCapabilities(private val context: Context) {
         }
     }
 
-    /** True if the device has a front-facing camera. */
     fun hasFrontCamera(): Boolean {
         return getAvailableCameraIds().any { id ->
             try {
@@ -38,12 +32,10 @@ class DeviceCapabilities(private val context: Context) {
         }
     }
 
-    /** True if the device supports optical zoom (multiple physical lenses). */
     fun hasOpticalZoom(): Boolean {
         return getAvailableCameraIds().size > 1
     }
 
-    /** Maximum optical zoom ratio available (1f if no multi-lens). */
     fun getMaxOpticalZoom(): Float {
         var maxZoom = 1f
         for (id in getAvailableCameraIds()) {
@@ -62,66 +54,59 @@ class DeviceCapabilities(private val context: Context) {
         return maxZoom.coerceAtLeast(1f)
     }
 
-    /** True if RAW/DNG capture is supported. */
     fun supportsRaw(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && try {
             getAvailableCameraIds().any { id ->
                 val chars = cameraManager.getCameraCharacteristics(id)
-                chars.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)!!
-                    .contains(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_RAW)
+                val caps = chars.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)
+                caps?.contains(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_RAW) == true
             }
         } catch (e: Exception) {
             false
         }
     }
 
-    /** True if depth output is available (for portrait mode on supported devices). */
     fun supportsDepth(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && try {
             getAvailableCameraIds().any { id ->
                 val chars = cameraManager.getCameraCharacteristics(id)
-                chars.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)!!
-                    .contains(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_DEPTH_OUTPUT)
+                val caps = chars.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)
+                caps?.contains(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_DEPTH_OUTPUT) == true
             }
         } catch (e: Exception) {
             false
         }
     }
 
-    /** True if the device supports video stabilization (EIS/OIS). */
     fun supportsVideoStabilization(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && try {
             getAvailableCameraIds().any { id ->
                 val chars = cameraManager.getCameraCharacteristics(id)
-                val caps = chars.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)!!
-                caps.contains(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_VIDEO_STABILIZATION)
+                val caps = chars.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)
+                caps?.contains(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_VIDEO_STABILIZATION) == true
             }
         } catch (e: Exception) {
             false
         }
     }
 
-    /** Returns supported video resolutions (fallback list if detection fails). */
     fun getSupportedVideoResolutions(): List<Size> {
-        // Common fallback resolutions; real implementation queries Camera2 per device
         return listOf(
-            Size(1280, 720),   // 720p
-            Size(1920, 1080),  // 1080p
-            Size(3840, 2160)   // 4K
+            Size(1280, 720),
+            Size(1920, 1080),
+            Size(3840, 2160)
         )
     }
 
-    /** Returns supported frame rates for a given resolution. */
     fun getSupportedFrameRates(resolution: Size): List<Int> {
         return when (resolution.width) {
-            3840 -> listOf(24, 30)      // 4K limited on many devices
-            1920 -> listOf(24, 30, 60)  // 1080p
-            1280 -> listOf(24, 30, 60)  // 720p
+            3840 -> listOf(24, 30)
+            1920 -> listOf(24, 30, 60)
+            1280 -> listOf(24, 30, 60)
             else -> listOf(30)
         }
     }
 
-    /** True if slow-motion capture is supported (high frame rate). */
     fun supportsSlowMotion(): Boolean {
         return getAvailableCameraIds().any { id ->
             try {
@@ -134,22 +119,18 @@ class DeviceCapabilities(private val context: Context) {
         }
     }
 
-    /** True if time-lapse is supported (basically all devices with video). */
     fun supportsTimeLapse(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP
     }
 
-    /** Check if external mic is available (USB/audio jack). */
     fun hasExternalMic(): Boolean {
         return context.packageManager.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)
     }
 
-    /** Returns available screen densities for icon scaling decisions. */
     fun screenDensityDpi(): Int {
         return context.resources.displayMetrics.densityDpi
     }
 
-    /** Check available storage space in bytes. */
     fun getAvailableStorageBytes(): Long {
         return try {
             context.cacheDir.freeSpace
@@ -158,7 +139,6 @@ class DeviceCapabilities(private val context: Context) {
         }
     }
 
-    /** True if device is likely low-end (used to disable heavy features). */
     fun isLowEndDevice(): Boolean {
         val ramBytes = try {
             val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
@@ -168,6 +148,6 @@ class DeviceCapabilities(private val context: Context) {
         } catch (e: Exception) {
             0L
         }
-        return ramBytes < 3L * 1024 * 1024 * 1024 // less than 3GB RAM
+        return ramBytes < 3L * 1024 * 1024 * 1024
     }
 }

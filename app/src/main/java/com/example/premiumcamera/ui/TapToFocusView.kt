@@ -4,7 +4,6 @@ import androidx.camera.core.CameraControl
 import androidx.camera.core.FocusMeteringAction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -24,11 +23,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlin.math.coerceIn
 
-/**
- * Tap-to-focus and tap-to-expose overlay.
- * User taps anywhere on the preview to set focus/exposure point.
- * Shows a focus ring animation at the tap location.
- */
 @Composable
 fun TapToFocusView(
     onFocusExposure: (x: Float, y: Float) -> Unit,
@@ -61,14 +55,8 @@ fun TapToFocusView(
     }
 }
 
-/**
- * Focus point data class.
- */
 data class FocusPoint(val x: Float, val y: Float)
 
-/**
- * Animated focus ring drawn at tap location.
- */
 @Composable
 private fun FocusRing(centerX: Float, centerY: Float, progress: Float) {
     val size = 80.dp
@@ -119,17 +107,12 @@ private fun FocusRing(centerX: Float, centerY: Float, progress: Float) {
     }
 }
 
-/**
- * Composable that binds tap-to-focus/exposure to CameraX CameraControl.
- * Pass your CameraControl instance; taps trigger AF+AE on the metering point.
- */
 @Composable
 fun FocusExposureController(
     cameraControl: CameraControl?,
     onFocusExposure: (x: Float, y: Float) -> Unit
 ) {
     TapToFocusView(onFocusExposure = { x, y ->
-        // Build metering point at normalized coordinates (0-1)
         val meteringAction = FocusMeteringAction.Builder(
             x, y, 1.0f
         ).apply {

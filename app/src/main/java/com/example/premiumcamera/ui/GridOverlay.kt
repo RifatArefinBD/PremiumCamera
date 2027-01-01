@@ -9,10 +9,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.dp
 
-/**
- * Rule-of-thirds grid overlay (3x3 lines).
- * Shown when grid is enabled in settings.
- */
 @Composable
 fun GridOverlay(
     enabled: Boolean = false,
@@ -29,7 +25,6 @@ fun GridOverlay(
             val width = size.width
             val height = size.height
 
-            // Vertical lines at 1/3 and 2/3
             drawLine(
                 color = Color(0x80FFFFFF),
                 startX = width / 3f,
@@ -47,7 +42,6 @@ fun GridOverlay(
                 strokeWidth = 2.dp.toPx()
             )
 
-            // Horizontal lines at 1/3 and 2/3
             drawLine(
                 color = Color(0x80FFFFFF),
                 startX = 0f,

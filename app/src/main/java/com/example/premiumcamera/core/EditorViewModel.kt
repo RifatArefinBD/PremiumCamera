@@ -1,50 +1,29 @@
 package com.example.premiumcamera.core
 
 import androidx.lifecycle.ViewModel
-import com.example.premiumcamera.core.observable.ObservableState
 
 class EditorViewModel : ViewModel() {
 
-    private val _crop = ObservableState(CropRect(0f, 0f, 1f, 1f))
-    val crop: ObservableState<CropRect> = _crop
+    var cropX: Float = 0f
+    var cropY: Float = 0f
+    var cropWidth: Float = 1f
+    var cropHeight: Float = 1f
 
-    private val _rotation = ObservableState(0)
-    val rotation: ObservableState<Int> = _rotation
+    var rotation: Int = 0
 
-    private val _brightness = ObservableState(0f)
-    val brightness: ObservableState<Float> = _brightness
+    var brightness: Float = 0f
+    var contrast: Float = 0f
+    var saturation: Float = 0f
+    var highlights: Float = 0f
+    var shadows: Float = 0f
+    var warmth: Float = 0f
 
-    private val _contrast = ObservableState(0f)
-    val contrast: ObservableState<Float> = _contrast
+    var sharpness: Float = 0f
+    var grain: Float = 0f
+    var vignette: Float = 0f
 
-    private val _saturation = ObservableState(0f)
-    val saturation: ObservableState<Float> = _saturation
+    var selectedFilter: Int = 0
 
-    private val _highlights = ObservableState(0f)
-    val highlights: ObservableState<Float> = _highlights
-
-    private val _shadows = ObservableState(0f)
-    val shadows: ObservableState<Float> = _shadows
-
-    private val _warmth = ObservableState(0f)
-    val warmth: ObservableState<Float> = _warmth
-
-    private val _sharpness = ObservableState(0f)
-    val sharpness: ObservableState<Float> = _sharpness
-
-    private val _grain = ObservableState(0f)
-    val grain: ObservableState<Float> = _grain
-
-    private val _vignette = ObservableState(0f)
-    val vignette: ObservableState<Float> = _vignette
-
-    private val _selectedFilter = ObservableState(0)
-    val selectedFilter: ObservableState<Int> = _selectedFilter
-
-    data class CropRect(
-        val x: Float = 0f,
-        val y: Float = 0f,
-        val width: Float = 1f,
-        val height: Float = 1f
-    )
+    var trimStart: Float = 0f
+    var trimEnd: Float = 0f
 }

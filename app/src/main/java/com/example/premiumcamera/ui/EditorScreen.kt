@@ -1,5 +1,9 @@
 package com.example.premiumcamera.ui
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -11,8 +15,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.setContent
 import androidx.compose.ui.unit.dp
-import com.example.premiumcamera.R
 import com.example.premiumcamera.core.EditorViewModel
 
 class EditorActivity : AppCompatActivity() {
@@ -20,12 +24,12 @@ class EditorActivity : AppCompatActivity() {
     private val pickImageLauncher: ActivityResultLauncher<Intent> =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK && result.data != null) {
-                val uri: android.net.Uri = result.data?.data ?: return
+                val uri: Uri = result.data?.data ?: return
                 showEditor(uri)
             }
         }
 
-    private fun showEditor(imageUri: android.net.Uri) {
+    private fun showEditor(imageUri: Uri) {
         setContent {
             PremiumEditorTheme {
                 EditorComposeScreen(
@@ -39,7 +43,7 @@ class EditorActivity : AppCompatActivity() {
         }
     }
 
-    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val intent = Intent(Intent.ACTION_PICK).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
@@ -51,12 +55,12 @@ class EditorActivity : AppCompatActivity() {
 
 @Composable
 fun EditorComposeScreen(
-    imageUri: android.net.Uri,
-    onSave: (uri: android.net.Uri) -> Unit,
+    imageUri: Uri,
+    onSave: (uri: Uri) -> Unit,
     onUndo: () -> Unit
 ) {
     val viewModel: EditorViewModel = EditorViewModel()
-    var crop by remember { mutableStateOf(viewModel.crop.value) }
+    var crop by remember { mutableStateOf(EditorViewModel.CropRect(0f, 0f, 1f, 1f)) }
     var rotation by remember { mutableStateOf(0) }
     var brightness by remember { mutableStateOf(0f) }
     var contrast by remember { mutableStateOf(0f) }
@@ -70,7 +74,6 @@ fun EditorComposeScreen(
     var selectedFilter by remember { mutableStateOf(0) }
     var trimStart by remember { mutableStateOf(0f) }
     var trimEnd by remember { mutableStateOf(0f) }
-    var curvePoints by remember { mutableStateOf(listOf(0f, 0f, 128f, 128f, 255f, 255f)) }
 
     Scaffold(
         topBar = {
@@ -78,12 +81,12 @@ fun EditorComposeScreen(
                 title = { Text("Editor") },
                 actions = {
                     Icons.HapticIconButton(
-                        onClick = ::onSave,
+                        onClick = { onSave(imageUri) },
                         icon = { Icons.SaveIcon(tint = Color.White) },
                         modifier = Modifier.size(48.dp)
                     )
                     Icons.HapticIconButton(
-                        onClick = ::onUndo,
+                        onClick = { onUndo() },
                         icon = { Icons.UndoIcon(tint = Color.White) },
                         modifier = Modifier.size(48.dp)
                     )
@@ -110,7 +113,7 @@ fun EditorComposeScreen(
             )
 
             Text("Curve", style = MaterialTheme.typography.h6)
-            CurveEditor(points = { curvePoints = it })
+            CurveEditor(points = { })
 
             Text("Detail", style = MaterialTheme.typography.h6)
             DetailControls(
@@ -132,10 +135,10 @@ fun EditorComposeScreen(
                     modifier = Modifier.size(48.dp)
                 )
                 Icons.HapticIconButton(
-                    onClick = { /* Apply and save */ },
+                    onClick = { onSave(imageUri) },
                     icon = { Icons.SaveIcon(tint = Color.White) },
                     modifier = Modifier.size(48.dp)
-                }
+                )
             }
 
             if (true) {
@@ -204,12 +207,12 @@ fun CropControls(
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             Icons.HapticIconButton(
-                onClick = { rotation(it) },
+                onClick = { rotation((rotation.value + 1) % 4) },
                 icon = { Icons.RotateIcon(tint = Color.White) },
                 modifier = Modifier.size(48.dp)
             )
             Icons.HapticIconButton(
-                onClick = { rotation(it) },
+                onClick = { rotation((rotation.value + 3) % 4) },
                 icon = { Icons.RotateIcon(tint = Color.White) },
                 modifier = Modifier.size(48.dp)
             )
@@ -277,7 +280,6 @@ fun LightControls(
 
 @Composable
 fun CurveEditor(points: (List<Float>) -> Unit) {
-    var pts by remember { mutableStateOf(listOf(0f, 0f, 128f, 128f, 255f, 255f)) }
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.Center
@@ -333,7 +335,7 @@ fun DetailControls(
 
 @Composable
 fun FilterSelector(selectedFilter: (Int) -> Unit, count: Int) {
-    var selected by remember { mutableStateOf(selectedFilter) }
+    var selected by remember { mutableStateOf(0) }
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(8.dp),

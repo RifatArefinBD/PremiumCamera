@@ -3,6 +3,7 @@ package com.example.premiumcamera.filters
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -35,7 +36,7 @@ class FiltersActivity : AppCompatActivity() {
             PremiumFiltersTheme {
                 FiltersComposeScreen(
                     onFilterSelected = { filter ->
-                        android.widget.Toast.makeText(this, "Filter: ${filter.nameRes}", android.widget.Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Filter: ${filter.nameRes}", Toast.LENGTH_SHORT).show()
                     },
                     onIntensityChanged = { intensity ->
                         // update intensity

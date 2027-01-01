@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.Configuration
-import android.hardware.camera2.CameraCharacteristics
 import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -30,22 +29,13 @@ import androidx.compose.ui.platform.setContent
 import androidx.compose.ui.unit.dp
 import com.example.premiumcamera.CameraXInitializer
 import com.example.premiumcamera.PermissionHandler
-import com.example.premiumcamera.core.CameraErrorHandler
-import com.example.premiumcamera.core.DeviceCapabilities
 import com.example.premiumcamera.core.NightModeViewModel
 import com.example.premiumcamera.core.PortraitViewModel
 import com.example.premiumcamera.core.ProModeViewModel
-import com.example.premiumcamera.core.observable.ObservableState
-import com.example.premiumcamera.filters.FilterRepository
 import com.google.common.util.concurrent.ListenableFuture
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 class CameraPreviewScreen : AppCompatActivity() {
 
-    // -----------------------------------------------------------------
-    // Permissions
-    // -----------------------------------------------------------------
     private var cameraGranted = false
     private var storageGranted = false
 
@@ -62,22 +52,12 @@ class CameraPreviewScreen : AppCompatActivity() {
             }
         }
 
-    // -----------------------------------------------------------------
-    // Settings
-    // -----------------------------------------------------------------
     private var useVolumeShutter = false
     private var hapticEnabled = true
     private var locationEnabled = false
     private var zoom100xEnabled = false
     private var defaultMaxZoom: Float = 5f
-    private var gridEnabled = false
-    private var levelEnabled = false
-    private var timerState: TimerState = TimerState.OFF
-    private var aspectRatio: Float = 16f / 9f
 
-    // -----------------------------------------------------------------
-    // Camera state
-    // -----------------------------------------------------------------
     private var flashMode: Int = ImageCapture.FLASH_MODE_AUTO
     private var aeLock = false
     private var afLock = false
@@ -88,31 +68,22 @@ class CameraPreviewScreen : AppCompatActivity() {
     private var mirrorFront = false
     private var screenFlashEnabled = false
 
-    // ViewModels
     private var proModeViewModel: ProModeViewModel? = null
     private var nightViewModel: NightModeViewModel? = null
     private var portraitViewModel: PortraitViewModel? = null
 
-    // UI state
     private var showNight = false
     private var showHDR = false
     private var showPortrait = false
     private var showFilters = false
     private var showSettings = false
 
-    // Haptics
     private lateinit var vibrator: Vibrator
-
-    // Error handler & device caps
-    private lateinit var errorHandler: CameraErrorHandler
-    private lateinit var deviceCapabilities: DeviceCapabilities
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        errorHandler = CameraErrorHandler.create(this)
-        deviceCapabilities = DeviceCapabilities(this)
         loadSettings()
 
         cameraLauncher.launch(android.Manifest.permission.CAMERA)
@@ -327,7 +298,6 @@ class CameraPreviewScreen : AppCompatActivity() {
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Preview with tap-to-focus overlay
                 Box(modifier = Modifier.fillMaxSize()) {
                     AndroidView(
                         factory = { ctx ->
@@ -349,7 +319,6 @@ class CameraPreviewScreen : AppCompatActivity() {
                         key = previewView
                     ) { }
 
-                    // Tap to focus/exposure overlay
                     FocusExposureController(
                         cameraControl = cameraControl.value,
                         onFocusExposure = { x, y ->
@@ -357,13 +326,9 @@ class CameraPreviewScreen : AppCompatActivity() {
                         }
                     )
 
-                    // Grid overlay
                     GridOverlay(enabled = gridEnabled)
-
-                    // Level overlay
                     LevelOverlay(enabled = levelEnabled)
 
-                    // Screen flash overlay
                     if (screenFlashEnabled) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
@@ -372,7 +337,6 @@ class CameraPreviewScreen : AppCompatActivity() {
                     }
                 }
 
-                // Timer overlay
                 TimerOverlay(
                     timerSeconds = when (timerState) {
                         TimerState.OFF -> 0
@@ -386,13 +350,11 @@ class CameraPreviewScreen : AppCompatActivity() {
 
                 Spacer(modifier = Modifier.height(32.dp))
 
-                // Capture button
                 Button(
                     onClick = {
                         if (timerState == TimerState.OFF) {
                             capturePhoto(imageCapture)
                         } else {
-                            // Timer will auto-capture
                             hapticClick()
                         }
                     },
@@ -404,7 +366,6 @@ class CameraPreviewScreen : AppCompatActivity() {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Zoom row
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
@@ -432,7 +393,6 @@ class CameraPreviewScreen : AppCompatActivity() {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // AE / AF lock
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
@@ -441,7 +401,6 @@ class CameraPreviewScreen : AppCompatActivity() {
                     LockIconButton("AF", afLock) { toggleAFLock() }
                 }
 
-                // Exposure compensation
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -465,7 +424,6 @@ class CameraPreviewScreen : AppCompatActivity() {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Timer selector
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
@@ -477,7 +435,6 @@ class CameraPreviewScreen : AppCompatActivity() {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Burst button
                 Button(
                     onClick = { burstPhoto(imageCapture); hapticClick() },
                     modifier = Modifier.fillMaxWidth().padding(8.dp)
@@ -492,10 +449,8 @@ class CameraPreviewScreen : AppCompatActivity() {
                     }
                 }
 
-                // Video button
                 Button(
                     onClick = {
-                        // Navigate to VideoScreen
                         val intent = android.content.Intent(this@CameraPreviewScreen, com.example.premiumcamera.ui.VideoScreen::class.java)
                         startActivity(intent)
                     },
@@ -513,7 +468,6 @@ class CameraPreviewScreen : AppCompatActivity() {
             }
         }
 
-        // Overlays
         if (showNight) {
             NightOverlay(
                 onCapture = {
@@ -545,7 +499,6 @@ class CameraPreviewScreen : AppCompatActivity() {
         }
     }
 
-    // Zoom button with icon
     @Composable
     private fun ZoomIconButton(label: String, ratio: Float, onClick: () -> Unit) {
         Column(
@@ -565,7 +518,6 @@ class CameraPreviewScreen : AppCompatActivity() {
         }
     }
 
-    // Lock button with icon
     @Composable
     private fun LockIconButton(label: String, locked: Boolean, onClick: () -> Unit) {
         Column(
@@ -581,7 +533,6 @@ class CameraPreviewScreen : AppCompatActivity() {
         }
     }
 
-    // Timer button
     @Composable
     private fun TimerButton(label: String, state: TimerState, onClick: (TimerState) -> Unit) {
         val isSelected = timerState == state
@@ -799,32 +750,35 @@ class CameraPreviewScreen : AppCompatActivity() {
             }
         }
     }
-}
 
-@Composable
-fun PremiumCameraTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = ColorScheme(
-            brightness = Brightness.Dark,
-            primary = Color(0xFF6750A4),
-            secondary = Color(0xFFEFCF47),
-            tertiary = Color(0xFF00C853),
-            surface = Color(0xFF1E1E1E),
-            onSurface = Color(0xFFFFFFFF),
-            error = Color(0xFFFF0000),
-            onError = Color(0xFFFFFFFF),
-            primaryContainer = Color(0xFF3F2B6D),
-            onPrimaryContainer = Color(0xFFFFFFFF),
-            secondaryContainer = Color(0xFF2F3D4E),
-            onSecondaryContainer = Color(0xFFFFFFFF),
-            tertiaryContainer = Color(0xFF0A1F25),
-            onTertiaryContainer = Color(0xFFFFFFFF),
-            surfaceContainerHighest = Color(0xFF1E1E1E),
-            onSurfaceVariant = Color(0xB3FFFFFF),
-            inverseSurface = Color(0xFFFFFFFF),
-            inversePrimary = Color(0xFFB388FF),
-            inverseSurfaceVariant = Color(0xB3FFFFFF)
-        ),
-        content = content
-    )
+    private val errorHandler = com.example.premiumcamera.core.CameraErrorHandler.create(this)
+    private val deviceCapabilities = com.example.premiumcamera.core.DeviceCapabilities(this)
+
+    @Composable
+    fun PremiumCameraTheme(content: @Composable () -> Unit) {
+        MaterialTheme(
+            colorScheme = ColorScheme(
+                brightness = Brightness.Dark,
+                primary = Color(0xFF6750A4),
+                secondary = Color(0xFFEFCF47),
+                tertiary = Color(0xFF00C853),
+                surface = Color(0xFF1E1E1E),
+                onSurface = Color(0xFFFFFFFF),
+                error = Color(0xFFFF0000),
+                onError = Color(0xFFFFFFFF),
+                primaryContainer = Color(0xFF3F2B6D),
+                onPrimaryContainer = Color(0xFFFFFFFF),
+                secondaryContainer = Color(0xFF2F3D4E),
+                onSecondaryContainer = Color(0xFFFFFFFF),
+                tertiaryContainer = Color(0xFF0A1F25),
+                onTertiaryContainer = Color(0xFFFFFFFF),
+                surfaceContainerHighest = Color(0xFF1E1E1E),
+                onSurfaceVariant = Color(0xB3FFFFFF),
+                inverseSurface = Color(0xFFFFFFFF),
+                inversePrimary = Color(0xFFB388FF),
+                inverseSurfaceVariant = Color(0xB3FFFFFF)
+            ),
+            content = content
+        )
+    }
 }

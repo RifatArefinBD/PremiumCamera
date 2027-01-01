@@ -7,12 +7,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.tint
@@ -20,20 +18,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.premiumcamera.R
 
-/**
- * Centralized icon system using Material Icons (vector-based, crisp on all devices).
- * No emojis or raster PNGs used for UI icons – guarantees sharp rendering on old low-density screens.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 object Icons {
 
-    // -----------------------------------------------------------------
-    // Core camera icons
-    // -----------------------------------------------------------------
     @Composable
     fun CameraIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Camera,
+            imageVector = androidx.compose.material3.Icons.Default.Camera,
             contentDescription = "Camera",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -43,7 +34,7 @@ object Icons {
     @Composable
     fun FlashOnIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.FlashOn,
+            imageVector = androidx.compose.material3.Icons.Default.FlashOn,
             contentDescription = "Flash On",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -53,7 +44,7 @@ object Icons {
     @Composable
     fun FlashOffIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.FlashOff,
+            imageVector = androidx.compose.material3.Icons.Default.FlashOff,
             contentDescription = "Flash Off",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -63,7 +54,7 @@ object Icons {
     @Composable
     fun FlashAutoIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.FlashAuto,
+            imageVector = androidx.compose.material3.Icons.Default.FlashAuto,
             contentDescription = "Flash Auto",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -73,7 +64,7 @@ object Icons {
     @Composable
     fun ZoomInIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.ZoomIn,
+            imageVector = androidx.compose.material3.Icons.Default.ZoomIn,
             contentDescription = "Zoom In",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -83,7 +74,7 @@ object Icons {
     @Composable
     fun ZoomOutIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.ZoomOut,
+            imageVector = androidx.compose.material3.Icons.Default.ZoomOut,
             contentDescription = "Zoom Out",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -93,7 +84,7 @@ object Icons {
     @Composable
     fun LockIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Lock,
+            imageVector = androidx.compose.material3.Icons.Default.Lock,
             contentDescription = "Lock",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -103,7 +94,7 @@ object Icons {
     @Composable
     fun LockOpenIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.LockOpen,
+            imageVector = androidx.compose.material3.Icons.Default.LockOpen,
             contentDescription = "Unlock",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -113,7 +104,7 @@ object Icons {
     @Composable
     fun ExposureIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Exposure,
+            imageVector = androidx.compose.material3.Icons.Default.Exposure,
             contentDescription = "Exposure",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -123,7 +114,7 @@ object Icons {
     @Composable
     fun SettingsIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Settings,
+            imageVector = androidx.compose.material3.Icons.Default.Settings,
             contentDescription = "Settings",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -133,7 +124,7 @@ object Icons {
     @Composable
     fun GalleryIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.PhotoLibrary,
+            imageVector = androidx.compose.material3.Icons.Default.PhotoLibrary,
             contentDescription = "Gallery",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -143,7 +134,7 @@ object Icons {
     @Composable
     fun SaveIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Save,
+            imageVector = androidx.compose.material3.Icons.Default.Save,
             contentDescription = "Save",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -153,7 +144,7 @@ object Icons {
     @Composable
     fun UndoIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Undo,
+            imageVector = androidx.compose.material3.Icons.Default.Undo,
             contentDescription = "Undo",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -163,7 +154,7 @@ object Icons {
     @Composable
     fun FilterIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.FilterList,
+            imageVector = androidx.compose.material3.Icons.Default.FilterList,
             contentDescription = "Filter",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -173,7 +164,7 @@ object Icons {
     @Composable
     fun NightLightIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.NightLight,
+            imageVector = androidx.compose.material3.Icons.Default.NightLight,
             contentDescription = "Night",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -183,7 +174,7 @@ object Icons {
     @Composable
     fun HdrIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.HdrOn,
+            imageVector = androidx.compose.material3.Icons.Default.HdrOn,
             contentDescription = "HDR",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -193,7 +184,7 @@ object Icons {
     @Composable
     fun PortraitIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Portrait,
+            imageVector = androidx.compose.material3.Icons.Default.Portrait,
             contentDescription = "Portrait",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -203,7 +194,7 @@ object Icons {
     @Composable
     fun VideoCameraIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Videocam,
+            imageVector = androidx.compose.material3.Icons.Default.Videocam,
             contentDescription = "Video",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -213,7 +204,7 @@ object Icons {
     @Composable
     fun QrCodeIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.QrCodeScanner,
+            imageVector = androidx.compose.material3.Icons.Default.QrCodeScanner,
             contentDescription = "QR Scanner",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -223,7 +214,7 @@ object Icons {
     @Composable
     fun ShareIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Share,
+            imageVector = androidx.compose.material3.Icons.Default.Share,
             contentDescription = "Share",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -233,7 +224,7 @@ object Icons {
     @Composable
     fun CloseIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Close,
+            imageVector = androidx.compose.material3.Icons.Default.Close,
             contentDescription = "Close",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -243,7 +234,7 @@ object Icons {
     @Composable
     fun BackIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.ArrowBack,
+            imageVector = androidx.compose.material3.Icons.Default.ArrowBack,
             contentDescription = "Back",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -253,7 +244,7 @@ object Icons {
     @Composable
     fun InfoIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Info,
+            imageVector = androidx.compose.material3.Icons.Default.Info,
             contentDescription = "Info",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -263,7 +254,7 @@ object Icons {
     @Composable
     fun StarIcon(modifier: Modifier = Modifier, filled: Boolean = false, tint: Color? = null) {
         Icon(
-            imageVector = if (filled) Icons.Default.Star else Icons.Default.StarBorder,
+            imageVector = if (filled) androidx.compose.material3.Icons.Default.Star else androidx.compose.material3.Icons.Default.StarBorder,
             contentDescription = if (filled) "Favorite" else "Not Favorite",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -273,7 +264,7 @@ object Icons {
     @Composable
     fun EditIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Edit,
+            imageVector = androidx.compose.material3.Icons.Default.Edit,
             contentDescription = "Edit",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -283,7 +274,7 @@ object Icons {
     @Composable
     fun RefreshIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Refresh,
+            imageVector = androidx.compose.material3.Icons.Default.Refresh,
             contentDescription = "Refresh",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -293,7 +284,7 @@ object Icons {
     @Composable
     fun CropIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Crop,
+            imageVector = androidx.compose.material3.Icons.Default.Crop,
             contentDescription = "Crop",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -303,7 +294,7 @@ object Icons {
     @Composable
     fun RotateIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.RotateLeft,
+            imageVector = androidx.compose.material3.Icons.Default.RotateLeft,
             contentDescription = "Rotate",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -313,7 +304,7 @@ object Icons {
     @Composable
     fun BrightnessIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Brightness6,
+            imageVector = androidx.compose.material3.Icons.Default.Brightness6,
             contentDescription = "Brightness",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -323,7 +314,7 @@ object Icons {
     @Composable
     fun ContrastIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Contrast,
+            imageVector = androidx.compose.material3.Icons.Default.Contrast,
             contentDescription = "Contrast",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -333,7 +324,7 @@ object Icons {
     @Composable
     fun SaturationIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Saturation,
+            imageVector = androidx.compose.material3.Icons.Default.Saturation,
             contentDescription = "Saturation",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -341,9 +332,9 @@ object Icons {
     }
 
     @Composable
-    fun SharpenIcon(modifier: Modifier = Modifier, tint: Color? = null) {
+    fun SharpnessIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Sharpness,
+            imageVector = androidx.compose.material3.Icons.Default.Sharpness,
             contentDescription = "Sharpness",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -353,7 +344,7 @@ object Icons {
     @Composable
     fun VignetteIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Vignette,
+            imageVector = androidx.compose.material3.Icons.Default.Vignette,
             contentDescription = "Vignette",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -363,7 +354,7 @@ object Icons {
     @Composable
     fun GrainIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Grain,
+            imageVector = androidx.compose.material3.Icons.Default.Grain,
             contentDescription = "Grain",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -373,7 +364,7 @@ object Icons {
     @Composable
     fun CurveIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.ShowChart,
+            imageVector = androidx.compose.material3.Icons.Default.ShowChart,
             contentDescription = "Curves",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -383,18 +374,8 @@ object Icons {
     @Composable
     fun ResetIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Restore,
+            imageVector = androidx.compose.material3.Icons.Default.Restore,
             contentDescription = "Reset",
-            modifier = modifier.size(24.dp),
-            tint = tint ?: LocalContentColor.current
-        )
-    }
-
-    @Composable
-    fun TrimIcon(modifier: Modifier = Modifier, tint: Color? = null) {
-        Icon(
-            imageVector = Icons.Default.Trim,
-            contentDescription = "Trim",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
         )
@@ -403,7 +384,7 @@ object Icons {
     @Composable
     fun PlayIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.PlayArrow,
+            imageVector = androidx.compose.material3.Icons.Default.PlayArrow,
             contentDescription = "Play",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -413,7 +394,7 @@ object Icons {
     @Composable
     fun PauseIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Pause,
+            imageVector = androidx.compose.material3.Icons.Default.Pause,
             contentDescription = "Pause",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -423,7 +404,7 @@ object Icons {
     @Composable
     fun StopIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.Stop,
+            imageVector = androidx.compose.material3.Icons.Default.Stop,
             contentDescription = "Stop",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -433,7 +414,7 @@ object Icons {
     @Composable
     fun RecordIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.RecordVoiceOver,
+            imageVector = androidx.compose.material3.Icons.Default.RecordVoiceOver,
             contentDescription = "Record",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -443,7 +424,7 @@ object Icons {
     @Composable
     fun SwitchCameraIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.SwitchCamera,
+            imageVector = androidx.compose.material3.Icons.Default.SwitchCamera,
             contentDescription = "Switch Camera",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
@@ -453,16 +434,13 @@ object Icons {
     @Composable
     fun FlashlightIcon(modifier: Modifier = Modifier, tint: Color? = null) {
         Icon(
-            imageVector = Icons.Default.FlashlightOn,
+            imageVector = androidx.compose.material3.Icons.Default.FlashlightOn,
             contentDescription = "Screen Flash",
             modifier = modifier.size(24.dp),
             tint = tint ?: LocalContentColor.current
         )
     }
 
-    // -----------------------------------------------------------------
-    // IconButton wrappers with haptic feedback support
-    // -----------------------------------------------------------------
     @Composable
     fun HapticIconButton(
         onClick: () -> Unit,
@@ -478,28 +456,4 @@ object Icons {
             icon()
         }
     }
-
-    // -----------------------------------------------------------------
-    // Helper: tinted image vector with cache for performance
-    // -----------------------------------------------------------------
-    @Composable
-    fun TintedIcon(
-        imageVector: androidx.compose.ui.graphics.vector.ImageVector,
-        contentDescription: String?,
-        modifier: Modifier = Modifier,
-        tint: Color? = null,
-        size: Dp = 24.dp
-    ) {
-        val color = remember { tint ?: LocalContentColor.current }
-        Icon(
-            imageVector = imageVector,
-            contentDescription = contentDescription,
-            modifier = modifier.size(size),
-            tint = color
-        )
-    }
 }
-
-/** Extension to apply a color filter to a painter for older device compatibility. */
-fun androidx.compose.ui.graphics.Painter.tinted(color: Color): androidx.compose.ui.graphics.Painter =
-    this.tint(ColorFilter.tint(color))

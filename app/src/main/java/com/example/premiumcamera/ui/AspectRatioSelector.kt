@@ -15,10 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/**
- * Aspect ratio selector: 1:1, 4:3, 16:9, 3:2.
- * Returns the currently selected ratio as a Float (width/height).
- */
 @Composable
 fun AspectRatioSelector(
     selectedRatio: Float,
@@ -48,8 +44,7 @@ fun AspectRatioSelector(
                     onRatioChanged(ratio)
                 },
                 enabled = true,
-                modifier = Modifier.size(64.dp),
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                modifier = Modifier.size(64.dp)
             ) {
                 Text(
                     text = label,

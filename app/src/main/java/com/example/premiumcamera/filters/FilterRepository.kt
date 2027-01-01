@@ -3,8 +3,6 @@ package com.example.premiumcamera.filters
 import android.content.Context
 import android.content.SharedPreferences
 import android.net.Uri
-import androidx.annotation.IntRes
-import java.io.File
 
 class FilterRepository(private val ctx: Context) {
 
@@ -13,14 +11,13 @@ class FilterRepository(private val ctx: Context) {
 
     data class FilterEntry(
         val id: String,
-        @IntRes val nameRes: Int,
+        val nameRes: Int,
         val cubeUri: Uri?,
         var isFavorite: Boolean = false
     )
 
     fun getAllFilters(): List<FilterEntry> {
         val entries = mutableListOf<FilterEntry>()
-        // 50 built-in filters from assets/luts/
         for (i in 1..50) {
             val nameId = ctx.resources.getIdentifier("filter_${String.format("%02d", i)}", "string", ctx.packageName) ?: 0
             entries.add(FilterEntry(
@@ -49,7 +46,6 @@ class FilterRepository(private val ctx: Context) {
     fun importedLuts(): MutableList<Uri> {
         val prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val json = prefs.getString("imported_luts", "[]")
-        // Simplified: return empty list, real impl would parse JSON
         return mutableListOf()
     }
 

@@ -2,7 +2,7 @@ package com.example.premiumcamera.ui
 
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
+import android.os.Bundle
 import android.provider.MediaStore
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.setContent
 import androidx.compose.ui.unit.dp
 import com.example.premiumcamera.R
 
@@ -28,7 +29,7 @@ class GalleryActivity : AppCompatActivity() {
             }
         }
 
-    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             PremiumGalleryTheme {
@@ -63,7 +64,6 @@ fun GalleryComposeScreen(
     val context = LocalContext.current
     var items by remember { mutableStateOf<List<android.net.Uri>>(emptyList()) }
 
-    // Load MediaStore items once on composition
     val loadEffect = rememberEffectWhenChanged(Unit) {
         val resolver = context.contentResolver
         val projection = arrayOf(
@@ -100,7 +100,7 @@ fun GalleryComposeScreen(
                 title = { Text("Gallery") },
                 actions = {
                     Icons.HapticIconButton(
-                        onClick = { /* share last selected */ },
+                        onClick = { },
                         icon = { Icons.ShareIcon(tint = Color.White) },
                         modifier = Modifier.size(48.dp)
                     )
@@ -124,7 +124,6 @@ fun GalleryComposeScreen(
                         modifier = Modifier.fillMaxSize()
                             .background(Color(0xFF6750A4))
                     ) {
-                        // Placeholder – replace with Glide/Picasso thumbnail loader
                     }
                     Text(
                         text = "IMG",

@@ -1,6 +1,7 @@
 package com.example.premiumcamera.ui
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -11,7 +12,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.setContent
 import androidx.compose.ui.unit.dp
 import com.example.premiumcamera.R
-import com.example.premiumcamera.ui.Icons
 
 class CreditsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
@@ -117,7 +117,7 @@ fun CreditsComposeScreen() {
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Icons.CloseIcon(tint = Color.White)
-                    Spacer(Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text("OK")
                 }
             }

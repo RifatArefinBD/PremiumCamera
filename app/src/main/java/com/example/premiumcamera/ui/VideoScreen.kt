@@ -28,15 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.setContent
 import androidx.compose.ui.unit.dp
-import com.example.premiumcamera.CameraXInitializer
-import com.example.premiumcamera.core.CameraErrorHandler
-import com.example.premiumcamera.core.DeviceCapabilities
 import com.google.common.util.concurrent.ListenableFuture
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class VideoScreen : AppCompatActivity() {
 
@@ -50,8 +42,8 @@ class VideoScreen : AppCompatActivity() {
     private var currentFps: Int = 30
     private var stabilizationEnabled = false
 
-    private val errorHandler = CameraErrorHandler.create(this)
-    private val deviceCaps = DeviceCapabilities(this)
+    private val errorHandler = com.example.premiumcamera.core.CameraErrorHandler.create(this)
+    private val deviceCaps = com.example.premiumcamera.core.DeviceCapabilities(this)
 
     private var recordingStartTime: Long = 0
     private var pausedTimeAccumulated: Long = 0
@@ -204,7 +196,6 @@ class VideoScreen : AppCompatActivity() {
     }
 
     private fun switchCamera() {
-        // Camera switching handled by CameraX reselect
         Toast.makeText(this, "Switching camera...", Toast.LENGTH_SHORT).show()
     }
 
@@ -218,9 +209,6 @@ class VideoScreen : AppCompatActivity() {
     }
 }
 
-/**
- * Compose UI for video recording screen.
- */
 @Composable
 fun VideoComposeScreen(
     onRecordToggle: () -> Unit,
@@ -235,7 +223,7 @@ fun VideoComposeScreen(
     onStabilizationChanged: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    val deviceCaps = DeviceCapabilities(context)
+    val deviceCaps = com.example.premiumcamera.core.DeviceCapabilities(context)
 
     var stabilization by remember { mutableStateOf(deviceCaps.supportsVideoStabilization()) }
 
@@ -263,7 +251,6 @@ fun VideoComposeScreen(
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Preview placeholder (PreviewView is added programmatically in Activity)
             androidx.compose.foundation.layout.Box(
                 modifier = Modifier.fillMaxSize()
                     .background(Color(0xFF1E1E1E))
@@ -271,7 +258,6 @@ fun VideoComposeScreen(
                 Text("Camera Preview", style = MaterialTheme.typography.body2, color = Color(0xB3FFFFFF))
             }
 
-            // Recording timer
             Text(
                 text = "${recordingTimeMs / 1000 / 60 % 60}:${"${recordingTimeMs / 1000 % 60}".padStart(2, '0')}",
                 style = MaterialTheme.typography.displaySmall,
@@ -280,7 +266,6 @@ fun VideoComposeScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // Audio level meter (visual placeholder)
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)
@@ -295,7 +280,6 @@ fun VideoComposeScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // Record / Pause / Stop buttons
             if (isRecording) {
                 if (isPaused) {
                     Button(
@@ -357,7 +341,6 @@ fun VideoComposeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Photo while recording button (only shown when recording)
             if (isRecording) {
                 Button(
                     onClick = { onPhotoWhileRecording() },
@@ -374,7 +357,6 @@ fun VideoComposeScreen(
                 }
             }
 
-            // Flash toggle for video (screen flash / torch)
             Button(
                 onClick = { onFlashToggle() },
                 modifier = Modifier.size(64.dp).background(Color(0xFF3F2B6D))
@@ -383,7 +365,6 @@ fun VideoComposeScreen(
             }
         }
 
-        // PreviewView added programmatically (see Activity.onCreate)
         androidx.compose.ui.platform.AndroidView(
             factory = { ctx ->
                 PreviewView(ctx).apply {

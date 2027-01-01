@@ -2,8 +2,7 @@ package com.example.premiumcamera.filters
 
 object FilterShader {
 
-    const val VERTEX_SHADER =
-        """
+    const val VERTEX_SHADER = """
         attribute vec4 aPosition;
         attribute vec2 aTexCoord;
         varying vec2 vTexCoord;
@@ -11,10 +10,9 @@ object FilterShader {
             vTexCoord = aTexCoord;
             gl_Position = aPosition;
         }
-        """.trimIndent()
+    """.trimIndent()
 
-    const val FRAGMENT_SHADER =
-        """
+    const val FRAGMENT_SHADER = """
         precision mediump float;
         varying vec2 vTexCoord;
         uniform sampler2D tex;
@@ -33,9 +31,5 @@ object FilterShader {
             float finalA = mix(color.a, a, intensity);
             gl_FragColor = vec4(finalColor, finalA);
         }
-        """.trimIndent()
-
-    fun computeIndex(r: Float, g: Float, b: Float): Int {
-        return max(0, min(255, r.toInt()))
-    }
+    """.trimIndent()
 }
