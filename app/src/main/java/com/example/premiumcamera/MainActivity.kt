@@ -1,8 +1,13 @@
 package com.example.premiumcamera
 
 import android.Manifest
+import android.content.ContentUris
+import android.content.ContentValues
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.CameraSelector
@@ -60,9 +65,16 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Camera not ready", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            val values = ContentValues().apply {
+                put(MediaStore.Images.Media.DISPLAY_NAME, "IMG_${System.currentTimeMillis()}.jpg")
+                put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_DCIM)
+            }
+            val outputUri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)!!
             val file = androidx.camera.core.ImageCapture.OutputFileOptions.Builder(
-                android.media.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-                System.currentTimeMillis()
+                contentResolver,
+                outputUri,
+                values
             ).build()
             imageCapture.takePicture(
                 file,
