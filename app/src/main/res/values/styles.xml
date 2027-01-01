@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PremiumCamera" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#6750A4</item>
+        <item name="colorPrimaryContainer">#EADDFF</item>
+        <item name="colorSecondary">#EFCF47</item>
+        <item name="colorSecondaryContainer">#E7DECE</item>
+        <item name="colorTertiary">#00C853</item>
+        <item name="colorTertiaryContainer">#F2FFEC</item>
+        <item name="colorSurface">#1E1E1E</item>
+        <item name="colorSurfaceVariant">#B3FFFFFF</item>
+        <item name="colorOnSurface">#FFFFFFFF</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorOnSecondary">#000000</item>
+        <item name="colorOnTertiary">#000000</item>
+        <item name="colorError">#FFFF0000</item>
+        <item name="colorOnError">#FFFFFFFF</item>
+        <item name="android:windowBackground">#1E1E1E</item>
+    </style>
+</resources>

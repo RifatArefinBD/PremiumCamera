@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-data>
+        <urls pattern=".*" />
+    </cloud-data>
+    <device-data>
+        <urls pattern=".*" />
+    </device-data>
+</data-extraction-rules>
