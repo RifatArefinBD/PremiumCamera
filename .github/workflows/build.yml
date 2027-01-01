@@ -22,10 +22,9 @@ jobs:
           distribution: 'temurin'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          sdk-channel: 4
-          sdk-tools-channel: 4
+          packages: platforms;android-34 platform-tools build-tools;34.0.0
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
