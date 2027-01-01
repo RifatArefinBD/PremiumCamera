@@ -5,6 +5,7 @@ plugins {
 
 android {
     compileSdk 34
+    namespace "com.example.premiumcamera"
     defaultConfig {
         applicationId "com.example.premiumcamera"
         minSdk 24
