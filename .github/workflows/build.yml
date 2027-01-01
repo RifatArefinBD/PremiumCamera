@@ -23,6 +23,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          sdk-channel: 4
+          sdk-tools-channel: 4
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
