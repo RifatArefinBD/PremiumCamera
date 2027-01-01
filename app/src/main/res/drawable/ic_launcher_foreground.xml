@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54">
+        <!-- Camera body -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,30 C42,30 32,40 32,52 C32,64 42,74 54,74 C66,74 76,64 76,52 C76,40 66,30 54,30 Z"/>
+        <!-- Lens outer -->
+        <path
+            android:fillColor="#6750A4"
+            android:pathData="M54,42 C50,42 46,46 46,50 C46,54 50,58 54,58 C58,58 62,54 62,50 C62,46 58,42 54,42 Z"/>
+        <!-- Lens inner -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,44 C52,44 50,45 49,47 C48,49 48,51 49,53 C50,55 52,56 54,56 C56,56 58,55 59,53 C60,51 60,49 59,47 C58,45 56,44 54,44 Z"/>
+        <!-- Flash -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M68,38 C66,38 64,36 64,34 C64,32 66,30 68,30 C70,30 72,32 72,34 C72,36 70,38 68,38 Z"/>
+        <!-- Shutter button -->
+        <path
+            android:fillColor="#EFCF47"
+            android:pathData="M42,68 C40,68 38,66 38,64 C38,62 40,60 42,60 C44,60 46,62 46,64 C46,66 44,68 42,68 Z"/>
+    </group>
+</vector>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <CheckBoxPreference
+        android:key="volume_key_shutter"
+        android:title="@string/setting_volume_key_shutter"
+        android:summary="Press volume up/down to take a photo"
+        android:defaultValue="false" />
+    <CheckBoxPreference
+        android:key="haptic_feedback"
+        android:title="@string/setting_haptic_feedback"
+        android:summary="Vibrate on capture and controls"
+        android:defaultValue="true" />
+    <CheckBoxPreference
+        android:key="location_tagging"
+        android:title="@string/setting_location_tagging"
+        android:summary="Add GPS coordinates to saved photos"
+        android:defaultValue="false" />
+    <CheckBoxPreference
+        android:key="zoom_100x_enabled"
+        android:title="@string/setting_zoom_100x"
+        android:summary="@string/setting_zoom_100x_summary"
+        android:defaultValue="false" />
+    <ListPreference
+        android:key="default_max_zoom"
+        android:title="@string/setting_default_zoom"
+        android:entries="@array/zoom_entries"
+        android:entryValues="@array/zoom_entry_values"
+        android:defaultValue="5" />
+</PreferenceScreen>
