@@ -1,10 +1,8 @@
 package com.example.premiumcamera
 
 import android.Manifest
-import android.content.ContentUris
 import android.content.ContentValues
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
