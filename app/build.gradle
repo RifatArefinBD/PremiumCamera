@@ -3,13 +3,8 @@ plugins {
     id 'org.jetbrains.kotlin.android' version '1.9.22'
 }
 
-repositories {
-    google()
-    mavenCentral()
-}
-
 android {
-    compileSdkVersion 34
+    compileSdk 34
     namespace "com.example.premiumcamera"
     defaultConfig {
         applicationId "com.example.premiumcamera"
