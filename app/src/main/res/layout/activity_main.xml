@@ -5,12 +5,12 @@
     android:layout_height="match_parent"
     android:background="#000000">
 
-    <androidx.camera.view.PreviewView
+    <TextureView
         android:id="@+id/preview_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <android.widget.Button
+    <Button
         android:id="@+id/capture_button"
         android:layout_width="80dp"
         android:layout_height="80dp"
