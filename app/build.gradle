@@ -72,6 +72,5 @@ dependencies {
     // Kotlin stdlib
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22"
 
-    // Guava
-    implementation "com.google.guava:guava:32.1.1-android"
+    // Guava removed - CameraX brings it transitively
 }
